@@ -37,6 +37,19 @@
 .hero h1.in .w > span { transform: none; }
 .cstage { transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; will-change: transform; }
 .refs { padding: 34px 0 30px; border-top: 1px solid var(--line); }
+.trust { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: 18px 0 44px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+.trust-n { display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-items: center; }
+.trust-big { font-size: clamp(76px, 9vw, 120px); font-weight: 800; line-height: .9; letter-spacing: -.05em; color: var(--ink); }
+.trust-n p { margin: 0; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink2); line-height: 1.45; }
+.trust-n p b { color: var(--ink); }
+.trust-n .trust-sub { grid-column: 1 / -1; margin-top: 18px; font-size: 14px; color: var(--mute); font-family: var(--mono); letter-spacing: .01em; }
+.trust-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.trust-list li { display: grid; grid-template-columns: 130px 1fr auto; gap: 18px; align-items: center; padding: 15px 2px; border-bottom: 1px solid var(--line); transition: padding .35s, background .35s; }
+.trust-list li::after { content: "Aktif"; font-size: 12px; font-weight: 600; color: var(--live); padding-left: 14px; background: radial-gradient(circle at 4px 50%, var(--live) 3px, transparent 3.5px); }
+.trust-list li:hover { padding-left: 12px; background: var(--mist); }
+.trust-list .sec { font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
+.trust-list .nm { font-weight: 700; font-size: 17px; color: var(--ink); }
+@media (max-width: 860px) { .trust { grid-template-columns: 1fr; } .trust-list li { grid-template-columns: 104px 1fr auto; gap: 12px; } }
 .refs-t { margin: 0 0 18px; font-size: 14px; color: var(--mute); font-weight: 600; }
 .logo-marq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .logo-marq .track { display: flex; align-items: center; gap: clamp(64px, 10vw, 150px); width: max-content; padding-right: clamp(64px, 10vw, 150px); animation: marq 55s linear infinite; }
@@ -200,7 +213,16 @@
 </div></div>
   </div>
 </section>
-<section class="refs" aria-label="Birlikte çalıştığımız işletmeler"><div class="wrap"><p class="refs-t rv">Birlikte çalıştığımız işletmeler</p></div><div class="logo-marq"><div class="track"><img src="ref-1.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-2.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-3.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-4.png?v=20261216b" alt="" width="168" height="200" loading="lazy"><img src="ref-1.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-2.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-3.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-4.png?v=20261216b" alt="" width="168" height="200" loading="lazy"><img src="ref-1.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-2.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-3.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-4.png?v=20261216b" alt="" width="168" height="200" loading="lazy"><img src="ref-1.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-2.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-3.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-4.png?v=20261216b" alt="" width="168" height="200" loading="lazy"><img src="ref-1.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-2.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-3.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-4.png?v=20261216b" alt="" width="168" height="200" loading="lazy"><img src="ref-1.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-2.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-3.png?v=20261216b" alt="" width="200" height="200" loading="lazy"><img src="ref-4.png?v=20261216b" alt="" width="168" height="200" loading="lazy"></div></div></section>
+<section class="refs" aria-label="Birlikte çalıştığımız işletmeler"><div class="wrap"><div class="trust">
+<div class="trust-n rv"><span class="trust-big"><span data-count="5">5</span></span><p><b>işletme</b>, günlük operasyonunu geliştirdiğimiz yazılımlarla yürütüyor.</p><p class="trust-sub">Sağlık, hukuk, perakende ve yeme-içme olmak üzere <b>4 sektör</b></p></div>
+<ul class="trust-list rv d1">
+<li><span class="sec">Sağlık</span><span class="nm">Özel diş hastanesi</span></li>
+<li><span class="sec">Hukuk</span><span class="nm">Avukatlık bürosu</span></li>
+<li><span class="sec">Perakende</span><span class="nm">Çocuk giyim mağazası</span></li>
+<li><span class="sec">Yeme-içme</span><span class="nm">Restoran</span></li>
+<li><span class="sec">Yeme-içme</span><span class="nm">Kebap salonu</span></li>
+</ul></div>
+<p class="refs-t rv">Birlikte çalıştığımız işletmeler</p></div><div class="logo-marq"><div class="track"><img src="ref-1.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261216c" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261216c" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261216c" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-1.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261216c" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261216c" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261216c" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-1.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261216c" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261216c" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261216c" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-1.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261216c" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261216c" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261216c" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261216c" alt="" width="199" height="200" loading="lazy"></div></div></section>
 <section class="svc">
   <div class="wrap">
     <h2 class="rv" style="max-width:18ch">Bir işletmenin ihtiyaç duyduğu yazılımın tamamı.</h2>
