@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hmdapps.com/sitemap.xml

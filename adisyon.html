@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adisyon ve kasa sistemi — HMD APPS</title>
+<meta name="description" content="Restoranlar için adisyon ve kasa sistemi: garson telefonundan sipariş, mutfak yazıcılarına ayrılan fişler, iki ekranlı kasa, QR menü bağlantısı, maliyet ve kâr paneli.">
+<link rel="canonical" href="https://hmdapps.com/adisyon.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Adisyon ve kasa sistemi — HMD APPS"><meta property="og:description" content="Restoranlar için adisyon ve kasa sistemi: garson telefonundan sipariş, mutfak yazıcılarına ayrılan fişler, iki ekranlı kasa, QR menü bağlantısı, maliyet ve kâr paneli.">
+<meta property="og:url" content="https://hmdapps.com/adisyon.html"><meta property="og:image" content="https://hmdapps.com/icon-180.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261216">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="HMD APPS ana sayfa"><img src="assets/logo.png" alt="HMD APPS" width="214" height="136"></a>
+    <button class="menu-btn" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav aria-label="Ana menü"><a href="hizmetler.html">Hizmetler</a><a href="adisyon.html" aria-current="page">Adisyon</a><a href="qr-menu.html">QR menü</a><a href="projeler.html">Projeler</a><a href="hakkimizda.html">Hakkımızda</a><a class="cta" href="iletisim.html">İletişim</a></nav>
+  </div>
+</header>
+<main>
+<style>
+.ad-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 56px; align-items: center; }
+@media (max-width: 900px) { .ad-hero { grid-template-columns: minmax(0, 1fr); } }
+.dash-b { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 16px; }
+.kp { background: #1a1f27; border-radius: 12px; padding: 12px; }
+.kp small { display: block; color: #8b94a3; font-size: 12px; }
+.kp b { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.02em; } .kp span { color: #8b94a3; margin-left: 3px; }
+.kp.net b { color: #6ee7a0; }
+.bars { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 6px; height: 110px; padding: 12px; background: #1a1f27; border-radius: 12px; }
+.bars i { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: linear-gradient(var(--cobalt), #3a5df0); transform-origin: bottom; animation: grow 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.bars i:nth-child(n+8) { background: var(--orange); }
+@keyframes grow { from { transform: scaleY(0); } }
+.dash-b .st { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 13px; color: #aeb6c2; padding: 4px 2px; }
+.dash-b .okk { color: #6ee7a0; font-weight: 600; }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px; counter-reset: f; }
+.flow div { padding: 22px 20px 22px 0; border-top: 2px solid rgba(255,255,255,.35); position: relative; counter-increment: f; }
+.flow div::before { content: counter(f); position: absolute; top: -15px; left: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; }
+.flow b { display: block; font-size: 19px; margin: 10px 0 4px; }
+.flow span { color: rgba(255,255,255,.85); font-size: 16px; }
+@media (max-width: 860px) { .flow { grid-template-columns: minmax(0,1fr) minmax(0,1fr); row-gap: 28px; } }
+@media (max-width: 480px) { .flow { grid-template-columns: minmax(0,1fr); } }
+.used { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; padding: 28px; border-radius: var(--r); background: var(--mist); }
+.used .ico { margin: 0; background: #fff; }
+.used b { font-size: 22px; }
+</style>
+<section class="page-head"><div class="wrap ad-hero">
+  <div>
+    <div class="crumb"><a href="index.html">Ana sayfa</a><span>/</span><span>Adisyon ve kasa</span></div>
+    <span class="tag live rv">Sahada kullanımda</span>
+    <h1 class="rv d1" style="margin-top:18px">Restoranın siparişten hesaba bütün akışı.</h1>
+    <p class="lead rv d2">Garson siparişi telefondan girer, sipariş doğru mutfak yazıcısından çıkar, hesap kasada kapanır. İşletme sahibi günün kârını, stoğu ve personel giderini aynı programdan görür.</p>
+    <div class="btns rv d3"><a class="btn dark" href="iletisim.html">Restoranınız için görüşelim <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="https://wa.me/905372078841" rel="noopener">WhatsApp</a></div>
+  </div>
+  <div class="rv d2"><div class="screen dash" role="img" aria-label="İşletme paneli: günün cirosu, maliyet ve net kâr">
+  <div class="bar"><i></i><i></i><i></i><b>İşletme paneli · örnek ekran</b></div>
+  <div class="dash-b">
+    <div class="kp"><small>Ciro</small><b data-count="48760">48.760</b><span class="tl">₺</span></div>
+    <div class="kp"><small>Maliyet</small><b data-count="17240">17.240</b><span class="tl">₺</span></div>
+    <div class="kp net"><small>Net kâr</small><b data-count="31520">31.520</b><span class="tl">₺</span></div>
+    <div class="bars"><i style="--h:34%"></i><i style="--h:46%"></i><i style="--h:40%"></i><i style="--h:58%"></i><i style="--h:72%"></i><i style="--h:66%"></i><i style="--h:88%"></i><i style="--h:94%"></i><i style="--h:80%"></i><i style="--h:62%"></i></div>
+    <div class="st"><span>Mutfak istasyonları</span><span class="okk">3 / 3 bağlı</span></div>
+  </div>
+</div></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2 class="rv">Bir sipariş, dört adım.</h2>
+  <div class="flow">
+    <div class="rv"><b>Garson girer</b><span>Telefondan masayı seçer, ürünleri ekler, "Gönder"e basar.</span></div>
+    <div class="rv d1"><b>Mutfağa ayrılır</b><span>Kebaplar ızgaraya, mezeler mezeciye, içecekler salona gider.</span></div>
+    <div class="rv d2"><b>Kasada kapanır</b><span>Kasiyer tutarı görür; nakit, kart ya da bölünmüş ödeme alır.</span></div>
+    <div class="rv d3"><b>Rapora düşer</b><span>Ciro, maliyet, kâr ve stok kendiliğinden güncellenir.</span></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2 class="rv">Neler yapıyor</h2>
+  <p class="lead rv d1">Restoranda çalışanların istekleriyle, sürüm sürüm büyüyen bir program.</p>
+  <div class="grid g3" style="margin-top:36px"><div class="card rv "><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><h3>Sipariş</h3><ul class="ticks"><li>Garson siparişi kendi telefonundan girer; telefona göre tasarlanmış ekran</li><li>Masa, bölge ve paket siparişleri</li><li>Hesabı kişi sayısına bölme; her kişinin tutarı ayrı</li><li>İkram: ürün hesaba 0 TL yazılır, fişte İKRAM görünür</li><li>Masa taşıma, not ekleme, iptal ve gerekçesi</li></ul></div><div class="card rv d1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span><h3>Mutfak ve bar</h3><ul class="ticks"><li>Sipariş, kategoriye göre ızgara, meze ve salon yazıcılarına kendiliğinden ayrılır</li><li>Gerekirse tek bir ürün farklı yazıcıya yönlendirilir</li><li>Mutfakta uzaktan okunan büyük yazılı fişler</li><li>İptal fişi de ürünün yazıcısından çıkar</li></ul></div><div class="card rv d2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span><h3>Kasa</h3><ul class="ticks"><li>İki ekranlı kasa: müşteri kendi tutarını görür</li><li>Nakit, kart ve yemek kartı; parçalı ödeme</li><li>GIDA ve TEKEL tutarları POS'a girilecek şekilde ayrılır</li><li>Son 10 adisyonu tekrar basma (KOPYA)</li><li>Yazarkasa POS bağlantısı üzerinde çalışıyoruz</li></ul></div><div class="card rv "><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>İşletme paneli</h3><ul class="ticks"><li>Ürün maliyeti ve net kâr</li><li>Günlük, haftalık, aylık kâr özeti</li><li>Personel: günlük ve aylık ücret, çalışılan gün</li><li>Hazır ürünlerde stok; stok eksiye düşse de satış durmaz</li><li>Gün sonu raporu ve KDV dökümü</li></ul></div><div class="card rv d1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span><h3>Bağlantılar</h3><ul class="ticks"><li>QR menü ile ürün ve fiyat eşitleme: kasada ne varsa menüde o</li><li>Müşteri QR menüden garson çağırır, bildirim garsonun telefonuna gelir</li><li>Kasa ve yönetici için ayrı yetkiler; garson yalnızca kendi işini görür</li></ul></div><div class="card rv d2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Güvenlik</h3><ul class="ticks"><li>Her gün ilk açılışta otomatik yedek</li><li>Güncellemeler verilere dokunmaz</li><li>Bozuk ayar dosyasında son çalışan ayarlarla açılır</li><li>İnternet kesilse de restoran içinde çalışmaya devam eder</li></ul></div></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="used rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span><div><b>Hatay'da bir restoranda</b><br><span class="mute">Aralık 2026'dan beri her gün kullanımda: kasa, üç mutfak ve salon istasyonu, garson telefonları, QR menü.</span></div></div>
+</div></section>
+<section class="band">
+  <div class="wrap">
+    <h2 class="rv" style="max-width:20ch">Restoranınızda görmek ister misiniz?</h2>
+    <p class="lead rv d1">Restoranınıza gelip programı kendi masalarınız ve menünüzle gösterelim. Kurulum, yazıcılar ve personel eğitimi bizden.</p>
+    <div class="btns rv d2"><a class="btn light" href="iletisim.html">Projenizi anlatın <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost-l" href="https://wa.me/905372078841" rel="noopener">WhatsApp'tan yazın</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html"><img src="assets/logo-acik.png" alt="HMD APPS" width="214" height="136"></a>
+        <p>Hatay'dan, sahada çalışan yazılımlar: restoran adisyon sistemi, QR menü platformu, web siteleri ve mobil uygulamalar.</p>
+      </div>
+      <div><h4>Ürünler</h4><a href="adisyon.html">Adisyon ve kasa</a><a href="qr-menu.html">QR menü platformu</a><a href="projeler.html#aleavo">Aleavo</a><a href="projeler.html#rehberlik">Rehberlik programı</a></div>
+      <div><h4>Şirket</h4><a href="hizmetler.html">Hizmetler</a><a href="projeler.html">Projeler</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></div>
+      <div><h4>İletişim</h4><a href="tel:+905372078841">0537 207 88 41</a><a href="https://wa.me/905372078841" rel="noopener">WhatsApp</a><span class="mute" style="display:block;padding-top:6px">Harbiye Mah. Atatürk Blv. No:369 E, Defne / Hatay</span></div>
+    </div>
+    <div class="legal"><span>© <span data-year>2026</span> HMD APPS Yazılım ve Bilişim Ltd. Şti.</span><span>Defne, Hatay</span></div>
+  </div>
+</footer>
+<script src="assets/site.js?v=20261216" defer></script>
+</body>
+</html>

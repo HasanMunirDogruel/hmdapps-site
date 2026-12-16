@@ -3,332 +3,370 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HMD APPS — Fikirden ürüne yazılım</title>
-<meta name="description" content="HMD APPS Yazılım ve Bilişim Ltd. Şti. — Hatay merkezli yazılım şirketi. Mobil uygulamalar, işletme yazılımları ve oyunlar geliştiriyoruz.">
+<title>HMD APPS — Sahada çalışan yazılımlar</title>
+<meta name="description" content="HMD APPS Yazılım ve Bilişim, Hatay. Restoran adisyon ve kasa sistemi, QR menü platformu, web siteleri ve mobil uygulamalar geliştiriyoruz.">
+<link rel="canonical" href="https://hmdapps.com/">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="HMD APPS — Sahada çalışan yazılımlar"><meta property="og:description" content="HMD APPS Yazılım ve Bilişim, Hatay. Restoran adisyon ve kasa sistemi, QR menü platformu, web siteleri ve mobil uygulamalar geliştiriyoruz.">
+<meta property="og:url" content="https://hmdapps.com/"><meta property="og:image" content="https://hmdapps.com/icon-180.png">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" sizes="64x64" href="icon-64.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --stone: #eceee9;      /* Antakya kireçtaşı */
-    --ink: #131415;        /* logo siyahı */
-    --olive: #55663a;
-    --kunefe: #ff5a1f;     /* logo turuncusu */
-    --teal: #2f6f73;       /* Asi nehri */
-    --clay: #8f3a2c;
-    --sand: #c9a35c;
-    --muted: #5d675f;
-    --paper: #ffffff;
-    --rule: #cfd3cb;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-  body { margin: 0; background: var(--stone); color: var(--ink);
-    font: 17px/1.6 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--kunefe); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
-  h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; }
-
-  /* üst */
-  header { padding: 10px 0; position: sticky; top: 0; z-index: 10; background: rgba(236,238,233,.92); backdrop-filter: blur(8px); }
-  header .wrap { display: flex; align-items: center; gap: 28px; }
-  .logo { font: 800 22px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-  .logo img { display: block; height: 68px; width: auto; }
-  nav { margin-left: auto; display: flex; align-items: center; gap: 24px; font-weight: 500; }
-  nav a { text-decoration: none; color: var(--muted); }
-  nav a:hover { color: var(--ink); }
-  nav .nav-cta { padding: 9px 16px; border-radius: 9px; background: var(--ink); color: var(--stone); }
-
-  /* hero: ürün mozaiği — Hatay mozaik geleneğinden */
-  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding-top: 48px; padding-bottom: 80px; }
-  h1 { font-weight: 800; font-size: clamp(42px, 6vw, 76px); line-height: 1.0; letter-spacing: -.035em; margin: 0 0 24px; }
-  .lead { font-size: 20px; color: var(--muted); max-width: 44ch; margin: 0 0 32px; }
-  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 15px 24px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 2px solid var(--ink); }
-  .btn.primary { background: var(--ink); color: var(--stone); }
-  .btn.primary:hover { background: var(--olive); border-color: var(--olive); }
-  .btn.ghost:hover { background: var(--paper); }
-
-  .mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 128px; gap: 10px; }
-  .tile { border-radius: 16px; padding: 16px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; }
-  .tile b { font: 700 19px/1.15 "Bricolage Grotesque", sans-serif; letter-spacing: -.01em; }
-  .tile small { font-size: 13px; opacity: .88; }
-  .tile svg { width: 30px; height: 30px; }
-  .t1 { background: var(--kunefe); grid-column: 1 / 3; grid-row: 1; }
-  .t2 { background: var(--ink); grid-column: 3; grid-row: 1; }
-  .t3 { background: var(--teal); grid-column: 1; grid-row: 2; }
-  .t5 { background: var(--clay); grid-column: 2; grid-row: 2; }
-  .t4 { background: var(--olive); grid-column: 3; grid-row: 2 / 4; }
-  .t6 { background: var(--sand); color: var(--ink); grid-column: 1 / 3; grid-row: 3; }
-  .tile:hover { filter: brightness(1.07); }
-  @media (prefers-reduced-motion: no-preference) {
-    .tile { animation: set .5s cubic-bezier(.2,.8,.2,1) both; }
-    .t1 { animation-delay: .05s } .t2 { animation-delay: .12s } .t3 { animation-delay: .19s }
-    .t4 { animation-delay: .26s } .t5 { animation-delay: .33s } .t6 { animation-delay: .40s }
-  }
-  @keyframes set { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
-
-  /* Aleavo duyuru bandı */
-  .launch { background: var(--ink); color: var(--stone); }
-  .launch .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 36px; align-items: center; padding-top: 44px; padding-bottom: 44px; }
-  .launch .mark { width: 76px; height: 76px; border-radius: 20px; background: var(--kunefe); display: grid; place-items: center; font: 800 38px/1 "Bricolage Grotesque", sans-serif; color: #fff; }
-  .launch h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 6px; letter-spacing: -.02em; }
-  .launch p { margin: 0; color: #c4cdc2; max-width: 60ch; }
-  .launch .pill { border: 2px solid var(--kunefe); color: #ffd2ad; padding: 10px 18px; border-radius: 99px; font-weight: 600; white-space: nowrap; }
-
-  /* bölümler */
-  section { padding: 92px 0; }
-  section + section { border-top: 1px solid var(--rule); }
-  h2 { font-weight: 800; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 16px; max-width: 22ch; }
-  .intro { color: var(--muted); max-width: 60ch; margin: 0 0 48px; font-size: 18px; }
-
-  /* biz kimiz */
-  .about { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: start; }
-  .about .big { font: 500 clamp(22px, 2.4vw, 28px)/1.42 "Bricolage Grotesque", sans-serif; letter-spacing: -.01em; margin: 0 0 22px; }
-  .about p { margin: 0 0 16px; max-width: 62ch; }
-  .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .numbers div { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 20px; }
-  .numbers b { display: block; font: 800 40px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; margin-bottom: 6px; }
-  .numbers span { color: var(--muted); font-size: 15px; }
-  .values { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .values h3 { font-size: 20px; margin: 0 0 6px; }
-  .values p { margin: 0; color: var(--muted); }
-
-  /* ürünler */
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .card { background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; }
-  .card .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 10px; }
-  .ico { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; flex: none; }
-  .ico svg { width: 26px; height: 26px; }
-  .card h3 { font-size: 23px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.015em; }
-  .card p { margin: 0 0 14px; color: var(--muted); }
-  .card ul { margin: auto 0 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--rule); font-size: 15px; }
-  .card li { padding: 3px 0 3px 18px; position: relative; }
-  .card li::before { content: ""; position: absolute; left: 0; top: 11px; width: 7px; height: 7px; border-radius: 2px; background: var(--c, var(--olive)); }
-  .status { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
-  .s-live { background: #e3ead6; color: #3f4d2a; }
-  .s-soon { background: #fde3cf; color: #9a420a; }
-  .s-dev { background: #e4ecec; color: #24575a; }
-
-  /* nasıl çalışırız — gerçek bir sıra */
-  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: s; border-top: 2px solid var(--ink); }
-  .flow li { counter-increment: s; padding: 22px 24px 0 0; }
-  .flow li::before { content: counter(s); display: block; font: 800 44px/1 "Bricolage Grotesque", sans-serif; color: var(--kunefe); margin-bottom: 12px; }
-  .flow b { display: block; font-size: 19px; margin-bottom: 4px; }
-  .flow span { color: var(--muted); }
-
-  /* hizmetler */
-  .services { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--paper); }
-  .services div { padding: 28px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .services div:nth-child(3n) { border-right: 0; }
-  .services div:nth-last-child(-n+3) { border-bottom: 0; }
-  .services h3 { font-size: 20px; margin: 12px 0 6px; }
-  .services p { margin: 0; color: var(--muted); font-size: 16px; }
-  .services svg { width: 32px; height: 32px; }
-  .stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
-  .stack span { padding: 8px 14px; border-radius: 99px; border: 1px solid var(--rule); background: var(--paper); font-weight: 500; font-size: 15px; }
-
-  /* iletişim */
-  .contact { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; }
-  .contact .big { font: 600 clamp(22px, 2.6vw, 30px)/1.3 "Bricolage Grotesque", sans-serif; margin: 0 0 16px; }
-  .contact .big a { text-decoration-color: var(--kunefe); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-  .contact p { margin: 0 0 16px; }
-  .company { font-size: 15px; color: var(--muted); align-self: end; }
-  .company div { padding: 10px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 140px 1fr; gap: 12px; }
-  .company div b { color: var(--ink); font-weight: 600; }
-
-  footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-
-  @media (max-width: 960px) {
-    .hero, .about, .contact { grid-template-columns: 1fr; }
-    .grid, .values { grid-template-columns: 1fr 1fr; }
-    .flow { grid-template-columns: 1fr 1fr; row-gap: 24px; }
-    .services { grid-template-columns: 1fr 1fr; }
-    .services div { border-right: 1px solid var(--rule) !important; border-bottom: 1px solid var(--rule) !important; }
-    .launch .wrap { grid-template-columns: auto 1fr; }
-    .launch .pill { grid-column: 1 / -1; justify-self: start; }
-    nav a:not(.nav-cta) { display: none; }
-  }
-  @media (max-width: 600px) {
-    .grid, .values, .flow, .services, .numbers { grid-template-columns: 1fr; }
-    .mosaic { grid-auto-rows: 104px; gap: 8px; }
-    .tile { padding: 12px; }
-    .tile b { font-size: 15px; }
-    .tile small { font-size: 12px; }
-    .company div { grid-template-columns: 1fr; gap: 2px; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261216">
 </head>
 <body>
-<header>
+<header class="top">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="HMD APPS ana sayfa">
-      <img src="logo.png" alt="HMD APPS" width="107" height="68">
-    </a>
-    <nav aria-label="Ana menü">
-      <a href="#biz-kimiz">Biz kimiz</a>
-      <a href="#urunler">Ürünler</a>
-      <a href="#nasil-calisiriz">Nasıl çalışırız</a>
-      <a href="#hizmetler">Hizmetler</a>
-      <a class="nav-cta" href="#iletisim">İletişim</a>
-    </nav>
+    <a class="logo" href="index.html" aria-label="HMD APPS ana sayfa"><img src="assets/logo.png" alt="HMD APPS" width="214" height="136"></a>
+    <button class="menu-btn" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav aria-label="Ana menü"><a href="hizmetler.html">Hizmetler</a><a href="adisyon.html">Adisyon</a><a href="qr-menu.html">QR menü</a><a href="projeler.html">Projeler</a><a href="hakkimizda.html">Hakkımızda</a><a class="cta" href="iletisim.html">İletişim</a></nav>
   </div>
 </header>
-
 <main>
-  <div class="wrap hero">
+<style>
+
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(21,24,29,.22) 1.2px, transparent 1.6px); background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(520px circle at var(--mx, 72%) var(--my, 45%), #000, transparent 70%);
+          mask-image: radial-gradient(520px circle at var(--mx, 72%) var(--my, 45%), #000, transparent 70%); }
+.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em 0 .14em; margin: -.12em 0 -.14em; }
+.hero h1 .w > span { display: inline-block; transform: translateY(110%); transition: transform .9s cubic-bezier(.2,.8,.15,1); }
+.hero h1.in .w > span { transform: none; }
+.cstage { transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; will-change: transform; }
+.refs { padding: 34px 0 30px; border-top: 1px solid var(--line); }
+.refs-t { margin: 0 0 18px; font-size: 14px; color: var(--mute); font-weight: 600; }
+.logo-marq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.logo-marq .track { display: flex; align-items: center; gap: clamp(64px, 10vw, 150px); width: max-content; padding-right: clamp(64px, 10vw, 150px); animation: marq 55s linear infinite; }
+.logo-marq img { height: 84px; width: auto; opacity: .42; transition: opacity .35s; }
+.logo-marq img:hover { opacity: .8; }
+.logo-marq:hover .track { animation-play-state: paused; }
+@media (max-width: 640px) { .logo-marq img { height: 58px; } }
+.flow-sec .wrap > p { max-width: 62ch; }
+.flow-box { margin-top: 40px; padding: clamp(18px, 3vw, 36px); border-radius: 22px; background: #0e1116; border: 1px solid #1d222b; position: relative; overflow: hidden; }
+.flow-box::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+.flow { display: block; width: 100%; height: auto; position: relative; font-family: var(--sans); }
+.flow.fv { display: none; max-width: 420px; margin: 0 auto; }
+@media (max-width: 760px) { .flow.fh { display: none; } .flow.fv { display: block; } }
+.flow .wire { fill: none; stroke: #3b4452; stroke-width: 1.6; stroke-dasharray: 3 5; animation: wire 1.2s linear infinite; }
+@keyframes wire { to { stroke-dashoffset: -16; } }
+.flow .pk circle { fill: var(--orange); } .flow .pk .halo { fill: var(--orange); opacity: .7; }
+.flow .hit { fill: none; stroke: var(--orange); stroke-width: 1.5; }
+.flow .node rect { fill: #161a21; stroke: #2a313c; }
+.flow .node.core rect { fill: #1b2130; stroke: #3a4b8f; animation: core 3.2s ease-in-out infinite; }
+@keyframes core { 50% { stroke: #6f8cff; } }
+.flow .lb { fill: #e7eaf0; font-size: 15px; font-weight: 700; } .flow .sb { fill: #7d8696; font-size: 12.5px; font-family: var(--mono); }
+.flow.fv .lb { font-size: 13.5px; } .flow.fv .sb { font-size: 10.5px; }
+.flow .led { fill: var(--live); } .flow .src .led { fill: #8fb0ff; } .flow .core .led { fill: var(--orange); animation: blink 1.2s steps(2) infinite; }
+.flow-legend { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 22px; color: #aeb6c2; font-size: 14px; position: relative; }
+.flow-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.flow-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.kasa-big .t { transition: background .5s, border-color .5s, color .5s; }
+.kasa-big .t.flash { animation: tflash .9s ease; }
+@keyframes tflash { 0% { box-shadow: 0 0 0 0 rgba(255,90,31,.55); } 100% { box-shadow: 0 0 0 10px rgba(255,90,31,0); } }
+.hero { padding: clamp(36px, 5vw, 72px) 0 clamp(48px, 6vw, 72px); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 48px; align-items: center; }
+.hero h1 { max-width: 14ch; font-size: clamp(40px, 5.4vw, 68px); }
+.hero .kicker { margin-bottom: 22px; }
+@media (max-width: 1080px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+.cstage { position: relative; padding: 28px 0 40px 0; min-height: 520px; }
+.editor { position: relative; z-index: 1; margin-right: 120px; }
+.editor .tabs { display: flex; gap: 4px; margin-left: 12px; }
+.editor .tabs b { font-weight: 500; padding: 4px 10px; border-radius: 6px; font-size: 12.5px; color: #7d8696; }
+.editor .tabs b.on { background: #232933; color: #e7eaf0; }
+.code { font-family: var(--mono); font-size: 14px; line-height: 1.85; padding: 18px 8px 22px 0; min-height: 250px; }
+.code ol { margin: 0; padding-left: 48px; color: #e7eaf0; }
+.code li { padding-left: 10px; white-space: pre; }
+.code li::marker { color: #4b5361; font-size: 12px; }
+.code li.cur::after { content: ""; display: inline-block; width: 8px; height: 17px; margin-left: 1px; background: var(--orange); vertical-align: -3px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.code .k { color: #8fb0ff; } .code .d { color: var(--orange); } .code .s { color: #7ee2a8; } .code .f { color: #ffd38a; } .code .c { color: #69717e; }
+.deploy { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid #222832; font-size: 13.5px; color: #aeb6c2; }
+.deploy .dot { width: 9px; height: 9px; border-radius: 50%; background: #59606b; }
+.deploy.run .dot { background: var(--orange); animation: blink .6s steps(2) infinite; }
+.deploy.ok .dot { background: var(--live); box-shadow: 0 0 10px var(--live); }
+.deploy.ok { color: #6ee7a0; }
+.deploy .ver { margin-left: auto; font-family: var(--mono); color: #6b7380; }
+.metric { position: absolute; left: -18px; bottom: 6px; z-index: 2; width: 190px; padding: 14px 16px; border-radius: 16px; background: #fff;
+  border: 1px solid var(--line); box-shadow: 0 24px 48px -20px rgba(16,24,40,.35); opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
+.metric.on { opacity: 1; transform: none; }
+.metric small { color: var(--mute); font-size: 12px; font-weight: 600; } .metric b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.metric svg { width: 100%; height: 40px; margin-top: 4px; }
+.metric path { fill: none; stroke: var(--cobalt); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 260; stroke-dashoffset: 260; vector-effect: non-scaling-stroke; }
+.metric.on path { animation: draw 1.4s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.phone.mini { position: absolute; right: 0; top: 0; z-index: 3; width: 200px; border-radius: 30px; padding: 8px; }
+.phone.mini .in { min-height: 380px; border-radius: 23px; }
+.app-h { display: flex; justify-content: space-between; align-items: center; padding: 20px 14px 12px; }
+.app-h b { font-size: 18px; }
+.live-dot { font-size: 11px; font-weight: 700; color: #0b7a3a; background: #e3f6ea; padding: 3px 8px; border-radius: 99px; }
+.app-list { padding: 0 10px; display: grid; gap: 8px; }
+.app-it { border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; font-size: 12.5px; animation: slide .45s cubic-bezier(.2,.7,.2,1) both; }
+.app-it b { display: flex; justify-content: space-between; font-size: 13.5px; }
+.app-it span { color: var(--mute); }
+.app-it .st { color: #0b7a3a; font-weight: 700; }
+.app-it.new { border-color: var(--orange); background: #fff5f0; }
+@keyframes slide { from { opacity: 0; transform: translateY(-10px); } }
+@media (max-width: 1240px) and (min-width: 1081px) { .code { font-size: 12.5px; } .editor { margin-right: 100px; } }
+@media (max-width: 640px) {
+  .cstage { min-height: 0; padding: 0 0 24px; }
+  .editor { margin-right: 0; } .code { font-size: 11.5px; min-height: 210px; } .code ol { padding-left: 34px; }
+  .phone.mini, .editor .tabs b:not(.on) { display: none; }
+  .metric { position: relative; left: auto; bottom: auto; margin: -20px 0 0 16px; }
+}
+
+.qm-head { display: flex; justify-content: space-between; align-items: baseline; padding: 22px 16px 8px; }
+.qm-head b { font-size: 20px; } .qm-head span { font-size: 12px; color: var(--mute); font-weight: 600; }
+.qm-cat { display: flex; gap: 6px; padding: 0 12px 10px; font-size: 11px; white-space: nowrap; overflow: hidden; }
+.qm-cat span { padding: 5px 9px; border-radius: 99px; background: var(--mist); font-weight: 600; }
+.qm-cat .on { background: var(--ink); color: #fff; }
+.qm-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 10px 8px; padding: 10px; border-radius: 12px; border: 1.5px solid var(--line); font-size: 13px; }
+.qm-item small { display: block; color: var(--mute); font-size: 11px; line-height: 1.3; }
+.svc .row h3 { display: flex; align-items: center; gap: 14px; }
+.svc .row h3 .ico { margin: 0; flex: none; }
+.svc .row a.more { font-weight: 600; text-decoration: none; display: inline-flex; gap: 8px; margin-top: 10px; }
+.svc .row a.more:hover { color: var(--orange-d); }
+.feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: center; }
+.feat.rev { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.feat.rev .feat-txt { order: 2; }
+@media (max-width: 980px) { .feat, .feat.rev { grid-template-columns: minmax(0, 1fr); gap: 36px; } .feat.rev .feat-txt { order: 0; } }
+.feat .tag { margin-bottom: 18px; }
+.feat ul.ticks { margin: 22px 0 6px; }
+.kasa-big .k-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 16px; }
+.kasa-big .t { border-radius: 12px; padding: 12px 10px; background: #1d222a; font-size: 13px; min-height: 76px; display: flex; flex-direction: column; justify-content: space-between; }
+.kasa-big .t b { font-size: 15px; color: #fff; }
+.kasa-big .t.busy { background: #3a2416; box-shadow: inset 0 0 0 1.5px var(--orange); }
+.kasa-big .t.pay { background: #1c3324; box-shadow: inset 0 0 0 1.5px var(--live); }
+.kasa-big .t small { color: #a3acb9; }
+.kasa-big .t.call { animation: callp 1.4s ease-in-out infinite; }
+@keyframes callp { 50% { box-shadow: inset 0 0 0 1.5px transparent; } }
+.kasa-big .k-foot { display: flex; gap: 8px; padding: 0 16px 16px; flex-wrap: wrap; }
+.kasa-big .k-foot span { padding: 8px 12px; border-radius: 10px; background: #232933; font-size: 13px; color: #cbd2dc; }
+@media (max-width: 520px) { .kasa-big .k-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } .kasa-big .t:nth-child(n+10) { display: none; } }
+.qr-stack { display: flex; justify-content: center; gap: 24px; align-items: flex-end; }
+.qr-stack .phone .in { min-height: 440px; }
+.qr-stack .qm-item { margin-bottom: 8px; }
+.qr-stack .call { margin: 12px; padding: 14px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 13px; }
+.qr-stack .call b { display: block; font-size: 16px; margin-bottom: 4px; }
+.qr-stack .btn2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px; }
+.qr-stack .btn2 span { text-align: center; padding: 11px 6px; border-radius: 12px; border: 1.5px solid var(--line); font-weight: 700; font-size: 13px; }
+.qr-stack .btn2 span.o { background: var(--orange); border-color: var(--orange); color: #fff; }
+.qr-stack .pop { width: 220px; background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 30px 60px -20px rgba(16,24,40,.45); border: 1px solid var(--line); text-align: center; margin-bottom: 70px; }
+.qr-stack .pop .bell { width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 50%; background: #fff1e9; color: var(--orange); display: grid; place-items: center; animation: ring 2.4s ease-in-out infinite; }
+.qr-stack .pop .bell svg { width: 28px; height: 28px; }
+@keyframes ring { 0%, 60%, 100% { transform: rotate(0); } 64% { transform: rotate(14deg); } 70% { transform: rotate(-12deg); } 76% { transform: rotate(8deg); } 82% { transform: rotate(-4deg); } }
+.qr-stack .pop b { display: block; font-size: 17px; }
+.qr-stack .pop .acts { display: grid; gap: 6px; margin-top: 12px; }
+.qr-stack .pop .acts span { padding: 10px; border-radius: 10px; font-weight: 700; font-size: 13px; background: var(--mist); }
+.qr-stack .pop .acts span:first-child { background: var(--live); color: #fff; }
+@media (max-width: 560px) { .qr-stack .pop { display: none; } }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 44px; }
+.nums div { border-top: 2px solid rgba(255,255,255,.35); padding-top: 18px; }
+.nums b { display: block; font-size: clamp(48px, 6vw, 80px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.nums span { display: block; margin-top: 10px; color: rgba(255,255,255,.85); max-width: 28ch; }
+@media (max-width: 760px) { .nums { grid-template-columns: minmax(0, 1fr); } }
+.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+@media (max-width: 980px) { .how { grid-template-columns: minmax(0, 1fr); } }
+.steps { list-style: none; padding: 0; margin: 28px 0 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+.steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: var(--ink); color: #fff; }
+.steps b { display: block; font-size: 19px; margin-bottom: 2px; }
+.steps span { color: var(--ink2); }
+</style>
+<section class="hero">
+  <div class="wrap">
     <div>
-      <h1>Fikirleri kullanılan yazılımlara dönüştürüyoruz.</h1>
-      <p class="lead">HMD APPS, Hatay'da kurulmuş bir yazılım şirketi. Kendi ürün fikirlerimizi geliştiriyor, işletmelere yazılım yapıyor ve oyunlar üretiyoruz: mobilde, webde ve masaüstünde.</p>
-      <div class="cta">
-        <a class="btn primary" href="#urunler">Ürünlerimizi görün</a>
-        <a class="btn ghost" href="#iletisim">Projenizi konuşalım</a>
-      </div>
+      <span class="kicker tag live rv">Yazılım stüdyosu · Hatay</span>
+      <h1 class="rv d1">İşletmeler için yazılım mühendisliği.</h1>
+      <p class="lead rv d2">HMD APPS; işletme yazılımları, web platformları ve mobil uygulamalar geliştiren bir yazılım stüdyosu. Sunucudan cihaza kadar her katmanı kendimiz yazıyor, kuruyor ve işletme çalışırken güncel tutuyoruz.</p>
+      <div class="btns rv d3"><a class="btn dark" href="projeler.html">İşlerimizi görün <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="iletisim.html">Projenizi konuşalım</a></div>
     </div>
-    <div class="mosaic" aria-label="Ürünlerimiz">
-      <a class="tile t1" href="#aleavo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span><b>Aleavo</b><br><small>Yakında yayında</small></span></a>
-      <a class="tile t2" href="#adisyon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg><span><b>Adisyon</b><br><small>Restoranlar</small></span></a>
-      <a class="tile t3" href="#rehberlik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9v5c0 2 2.5 3 5 3s5-1 5-3V9"/></svg><span><b>Rehberlik</b><br><small>Okullar</small></span></a>
-      <a class="tile t4" href="#oyunlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg><span><b>Oyunlar</b><br><small>Unity ile 2D ve 3D</small></span></a>
-      <a class="tile t5" href="#pakethat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span><b>PaketHat</b><br><small>Kurye</small></span></a>
-      <a class="tile t6" href="#donusturucu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span><b>Dosya dönüştürücü</b><br><small>PDF, Word, Excel</small></span></a>
+    <div class="rv d2"><div id="cstage" class="cstage" role="img" aria-label="Kod editöründe bir sipariş servisi yazılıyor, yayına alınıyor ve telefondaki uygulamada çalışıyor">
+  <div class="screen editor">
+    <div class="bar"><i></i><i></i><i></i><span class="tabs"><b class="on">siparis.py</b><b>menu.py</b><b>yazici.py</b></span></div>
+    <div class="code"><ol data-c="code"></ol></div>
+    <div class="deploy" data-c="deploy"><span class="dot"></span><span data-c="dtext">Hazırlanıyor</span><span class="ver">v1.9.1</span></div>
+  </div>
+  <div class="metric" data-c="metric">
+    <small>Yanıt süresi · p95</small><b data-c="ms">— ms</b>
+    <svg viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden="true"><path data-c="spark" d="M0 30 L16 26 L32 28 L48 18 L64 22 L80 14 L96 17 L112 10 L128 13 L144 8 L160 11"/></svg>
+  </div>
+  <div class="phone mini"><div class="in">
+    <div class="app-h"><b>Siparişler</b><span class="live-dot">canlı</span></div>
+    <div class="app-list" data-c="list"></div>
+  </div></div>
+</div></div>
+  </div>
+</section>
+<section class="refs" aria-label="Birlikte çalıştığımız işletmeler"><div class="wrap"><p class="refs-t rv">Birlikte çalıştığımız işletmeler</p></div><div class="logo-marq"><div class="track"><img src="assets/ref/ref-1.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-2.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-3.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-1.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-2.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-3.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-1.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-2.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-3.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-1.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-2.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-3.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-1.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-2.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-3.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-1.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-2.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-3.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-1.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-2.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-3.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-1.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-2.png?v=20261216" alt="" width="200" height="200" loading="lazy"><img src="assets/ref/ref-3.png?v=20261216" alt="" width="200" height="200" loading="lazy"></div></div></section>
+<section class="svc">
+  <div class="wrap">
+    <h2 class="rv" style="max-width:18ch">Bir işletmenin ihtiyaç duyduğu yazılımın tamamı.</h2>
+    <p class="lead rv d1">Masaüstü kasa programından telefondaki uygulamaya, web sitesinden sunucuya kadar her parçayı kendimiz yazıyor, kuruyor ve güncel tutuyoruz.</p>
+    <div class="rows" style="margin-top:44px">
+      <div class="row rv"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span>İşletme yazılımları</h3><div><p>Adisyon ve kasa, mutfak yazıcıları, yazarkasa POS bağlantısı, stok, maliyet ve kâr takibi. Kullanacak kişiyle konuşarak tasarlanır, yerinde kurulur.</p><a class="more" href="adisyon.html">Adisyon sistemimiz <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="row rv"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></span>Web siteleri ve platformlar</h3><div><p>Kurumsal siteler, restoran siteleri ve birden çok işletmenin aynı anda kullandığı platformlar. Hızlı, mobil uyumlu, kendi sunucumuzda.</p><a class="more" href="qr-menu.html">QR menü platformumuz <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="row rv"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>Mobil uygulamalar</h3><div><p>Android ve iOS uygulamaları; tek başına ya da web paneliyle birlikte çalışan. Rehberlik programı ve Aleavo şu an geliştirdiğimiz uygulamalar.</p><a class="more" href="projeler.html#yapimda">Yapımdaki işler <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="row rv"><h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span>Sunucu, entegrasyon ve bakım</h3><div><p>Sunucu kurulumu, yedekleme, cihaz ve servis bağlantıları. Çalışan bir sistemi durdurmadan, veri kaybetmeden güncelliyoruz.</p><a class="more" href="hizmetler.html">Tüm hizmetler <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
     </div>
   </div>
-
-  <div class="launch" id="aleavo">
-    <div class="wrap">
-      <div class="mark" aria-hidden="true">A</div>
-      <div>
-        <h2>Aleavo çıkıyor</h2>
-        <p>HMD APPS'in yeni mobil uygulaması Aleavo çok yakında yayında. Çıkış tarihini ve ayrıntıları bu sayfada duyuracağız.</p>
-      </div>
-      <span class="pill">Yakında</span>
+</section>
+<section class="flow-sec" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv" style="max-width:22ch">Bir sipariş sistemin içinden böyle geçer.</h2>
+    <p class="lead rv d1">Sipariş telefondan sunucuya ulaşır; sunucu ürünleri istasyonlara ayırır, her yazıcıya yalnızca kendi fişini gönderir. Kasa ve yönetici paneli aynı anda güncellenir. QR menüden gelen çağrılar da aynı yoldan geçer.</p>
+    <div class="flow-box rv d1"><svg class="flow fh" viewBox="0 0 1060 376" role="img" aria-label="Siparişin sistem içindeki yolu: telefondan sunucuya, sunucudan mutfak yazıcılarına, kasaya ve yönetici paneline"><defs><filter id="glow-fh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs><path id="fh-e0" class="wire" d="M220,101.0 C310.0,101.0 310.0,192.0 400,192.0"/><path id="fh-e1" class="wire" d="M220,281.0 C310.0,281.0 310.0,192.0 400,192.0"/><path id="fh-e2" class="wire" d="M650,192.0 C740.0,192.0 740.0,36.0 830,36.0"/><path id="fh-e3" class="wire" d="M650,192.0 C740.0,192.0 740.0,112.0 830,112.0"/><path id="fh-e4" class="wire" d="M650,192.0 C740.0,192.0 740.0,188.0 830,188.0"/><path id="fh-e5" class="wire" d="M650,192.0 C740.0,192.0 740.0,264.0 830,264.0"/><path id="fh-e6" class="wire" d="M650,192.0 C740.0,192.0 740.0,340.0 830,340.0"/><g class="pk"><circle r="9" class="halo" filter="url(#glow-fh)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.220;1" keyPoints="0;1;1"><mpath href="#fh-e0"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.001;0.220" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.220;0.280;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.220;0.280;1" values="0;.55;0;0"/><set attributeName="cx" to="400"/><set attributeName="cy" to="192.0"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fh)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.240;0.460;1" keyPoints="0;0;1;1"><mpath href="#fh-e2"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.240;0.460" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.460;0.520;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.460;0.520;1" values="0;.55;0;0"/><set attributeName="cx" to="830"/><set attributeName="cy" to="36.0"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fh)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.260;0.480;1" keyPoints="0;0;1;1"><mpath href="#fh-e3"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.260;0.480" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.480;0.540;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.480;0.540;1" values="0;.55;0;0"/><set attributeName="cx" to="830"/><set attributeName="cy" to="112.0"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fh)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.280;0.500;1" keyPoints="0;0;1;1"><mpath href="#fh-e4"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.280;0.500" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.500;0.560;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.500;0.560;1" values="0;.55;0;0"/><set attributeName="cx" to="830"/><set attributeName="cy" to="188.0"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fh)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.300;0.520;1" keyPoints="0;0;1;1"><mpath href="#fh-e5"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.300;0.520" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.520;0.580;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.520;0.580;1" values="0;.55;0;0"/><set attributeName="cx" to="830"/><set attributeName="cy" to="264.0"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fh)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.520;0.740;1" keyPoints="0;0;1;1"><mpath href="#fh-e1"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.520;0.740" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.740;0.800;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.740;0.800;1" values="0;.55;0;0"/><set attributeName="cx" to="400"/><set attributeName="cy" to="192.0"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fh)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.760;0.970;1" keyPoints="0;0;1;1"><mpath href="#fh-e5"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.760;0.970" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.970;0.999;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.970;0.999;1" values="0;.55;0;0"/><set attributeName="cx" to="830"/><set attributeName="cy" to="264.0"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fh)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.780;0.990;1" keyPoints="0;0;1;1"><mpath href="#fh-e6"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.780;0.990" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.990;0.999;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.990;0.999;1" values="0;.55;0;0"/><set attributeName="cx" to="830"/><set attributeName="cy" to="340.0"/></circle><g class="node src"><rect x="10" y="70" width="210" height="62" rx="12"/><circle class="led" cx="26" cy="93.0" r="4"/><text x="40" y="98.0" class="lb">Garson telefonu</text><text x="40" y="116.0" class="sb">sipariş girer</text></g><g class="node src"><rect x="10" y="250" width="210" height="62" rx="12"/><circle class="led" cx="26" cy="273.0" r="4"/><text x="40" y="278.0" class="lb">QR menü</text><text x="40" y="296.0" class="sb">müşteri · çağrı</text></g><g class="node core"><rect x="400" y="140" width="250" height="104" rx="12"/><circle class="led" cx="416" cy="184.0" r="4"/><text x="430" y="189.0" class="lb">Sunucu</text><text x="430" y="207.0" class="sb">FastAPI · PostgreSQL</text></g><g class="node dst"><rect x="830" y="10" width="220" height="52" rx="12"/><circle class="led" cx="846" cy="36.0" r="4"/><text x="860" y="41.0" class="lb">Izgara yazıcısı</text></g><g class="node dst"><rect x="830" y="86" width="220" height="52" rx="12"/><circle class="led" cx="846" cy="112.0" r="4"/><text x="860" y="117.0" class="lb">Meze yazıcısı</text></g><g class="node dst"><rect x="830" y="162" width="220" height="52" rx="12"/><circle class="led" cx="846" cy="188.0" r="4"/><text x="860" y="193.0" class="lb">Salon yazıcısı</text></g><g class="node dst"><rect x="830" y="238" width="220" height="52" rx="12"/><circle class="led" cx="846" cy="264.0" r="4"/><text x="860" y="269.0" class="lb">Kasa ekranı</text></g><g class="node dst"><rect x="830" y="314" width="220" height="52" rx="12"/><circle class="led" cx="846" cy="340.0" r="4"/><text x="860" y="345.0" class="lb">Yönetici paneli</text></g></svg><svg class="flow fv" viewBox="0 0 360 356" role="img" aria-label="Siparişin sistem içindeki yolu: telefondan sunucuya, sunucudan mutfak yazıcılarına, kasaya ve yönetici paneline"><defs><filter id="glow-fv" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs><path id="fv-e0" class="wire" d="M91.0,64 C91.0,105.0 180.0,105.0 180.0,146"/><path id="fv-e1" class="wire" d="M269.0,64 C269.0,105.0 180.0,105.0 180.0,146"/><path id="fv-e2" class="wire" d="M180.0,220 C180.0,262.0 62.0,262.0 62.0,304"/><path id="fv-e3" class="wire" d="M180.0,220 C180.0,262.0 180.0,262.0 180.0,304"/><path id="fv-e4" class="wire" d="M180.0,220 C180.0,262.0 298.0,262.0 298.0,304"/><path id="fv-e5" class="wire" d="M106,183.0 C96.0,183.0 96.0,183.0 86,183.0"/><path id="fv-e6" class="wire" d="M254,183.0 C264.0,183.0 264.0,183.0 274,183.0"/><g class="pk"><circle r="9" class="halo" filter="url(#glow-fv)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.220;1" keyPoints="0;1;1"><mpath href="#fv-e0"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.001;0.220" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.220;0.280;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.220;0.280;1" values="0;.55;0;0"/><set attributeName="cx" to="180.0"/><set attributeName="cy" to="146"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fv)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.240;0.460;1" keyPoints="0;0;1;1"><mpath href="#fv-e2"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.240;0.460" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.460;0.520;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.460;0.520;1" values="0;.55;0;0"/><set attributeName="cx" to="62.0"/><set attributeName="cy" to="304"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fv)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.260;0.480;1" keyPoints="0;0;1;1"><mpath href="#fv-e3"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.260;0.480" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.480;0.540;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.480;0.540;1" values="0;.55;0;0"/><set attributeName="cx" to="180.0"/><set attributeName="cy" to="304"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fv)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.280;0.500;1" keyPoints="0;0;1;1"><mpath href="#fv-e4"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.280;0.500" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.500;0.560;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.500;0.560;1" values="0;.55;0;0"/><set attributeName="cx" to="298.0"/><set attributeName="cy" to="304"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fv)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.300;0.520;1" keyPoints="0;0;1;1"><mpath href="#fv-e5"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.300;0.520" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.520;0.580;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.520;0.580;1" values="0;.55;0;0"/><set attributeName="cx" to="86"/><set attributeName="cy" to="183.0"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fv)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.520;0.740;1" keyPoints="0;0;1;1"><mpath href="#fv-e1"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.520;0.740" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.740;0.800;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.740;0.800;1" values="0;.55;0;0"/><set attributeName="cx" to="180.0"/><set attributeName="cy" to="146"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fv)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.760;0.970;1" keyPoints="0;0;1;1"><mpath href="#fv-e5"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.760;0.970" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.970;0.999;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.970;0.999;1" values="0;.55;0;0"/><set attributeName="cx" to="86"/><set attributeName="cy" to="183.0"/></circle><g class="pk"><circle r="9" class="halo" filter="url(#glow-fv)"/><circle r="4.5"/><animateMotion dur="6.4s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.780;0.990;1" keyPoints="0;0;1;1"><mpath href="#fv-e6"/></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.780;0.990" values="0;1;0"/></g><circle class="hit" r="0"><animate attributeName="r" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.990;0.999;1" values="0;0;18;18"/><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" keyTimes="0;0.990;0.999;1" values="0;.55;0;0"/><set attributeName="cx" to="274"/><set attributeName="cy" to="183.0"/></circle><g class="node src"><rect x="8" y="6" width="166" height="58" rx="12"/><circle class="led" cx="24" cy="27.0" r="4"/><text x="38" y="32.0" class="lb">Garson telefonu</text><text x="38" y="50.0" class="sb">sipariş girer</text></g><g class="node src"><rect x="186" y="6" width="166" height="58" rx="12"/><circle class="led" cx="202" cy="27.0" r="4"/><text x="216" y="32.0" class="lb">QR menü</text><text x="216" y="50.0" class="sb">müşteri · çağrı</text></g><g class="node core"><rect x="106" y="146" width="148" height="74" rx="12"/><circle class="led" cx="122" cy="175.0" r="4"/><text x="136" y="180.0" class="lb">Sunucu</text><text x="136" y="198.0" class="sb">API · veritabanı</text></g><g class="node dst"><rect x="8" y="304" width="108" height="46" rx="12"/><circle class="led" cx="24" cy="327.0" r="4"/><text x="38" y="332.0" class="lb">Izgara</text></g><g class="node dst"><rect x="126" y="304" width="108" height="46" rx="12"/><circle class="led" cx="142" cy="327.0" r="4"/><text x="156" y="332.0" class="lb">Meze</text></g><g class="node dst"><rect x="244" y="304" width="108" height="46" rx="12"/><circle class="led" cx="260" cy="327.0" r="4"/><text x="274" y="332.0" class="lb">Salon</text></g><g class="node dst"><rect x="4" y="158" width="82" height="50" rx="12"/><circle class="led" cx="20" cy="183.0" r="4"/><text x="34" y="188.0" class="lb">Kasa</text></g><g class="node dst"><rect x="274" y="158" width="82" height="50" rx="12"/><circle class="led" cx="290" cy="183.0" r="4"/><text x="304" y="188.0" class="lb">Panel</text></g></svg>
+      <div class="flow-legend"><span><i style="background:#8fb0ff"></i>İstek gelen cihaz</span><span><i style="background:var(--orange)"></i>Sunucu · iş kuralları</span><span><i style="background:var(--live)"></i>Fiş ve ekran</span></div>
     </div>
   </div>
-
-  <section id="biz-kimiz">
-    <div class="wrap about">
-      <div>
-        <h2>Biz kimiz</h2>
-        <p class="big">Küçük bir ekibiz ve çok iş yapıyoruz: kendi ürünlerimizi tasarlıyor, işletmelerin günlük işini kolaylaştıran yazılımlar geliştiriyor ve oyunlar üretiyoruz.</p>
-        <p>HMD APPS 2026'da Hatay'da kuruldu. Kurucumuz bilgisayar mühendisi Hasan Münir Doğruel; sunucu yazılımları, mobil uygulamalar, yapay zekâ uygulamaları ve Unity ile oyunlar geliştiriyor.</p>
-        <p>İşimizin merkezinde ürün fikirleri var. Gördüğümüz bir ihtiyacı not alıyor, küçük bir prototiple deniyor, işe yarıyorsa ürüne dönüştürüyoruz. Restoranlar için adisyon programı, okullar için rehberlik programı ve kuryeler için PaketHat bu yoldan çıktı. Başka geliştiricilerin uygulamalarına yayıncılık ortaklığı da yapıyoruz.</p>
-      </div>
-      <div class="numbers" aria-label="Kısaca HMD APPS">
-        <div><b>6</b><span>ürün ve proje, kullanımda ve geliştirmede</span></div>
-        <div><b>3</b><span>platform: mobil, web, masaüstü</span></div>
-        <div><b>2026</b><span>Hatay'da kuruldu</span></div>
-        <div><b>1</b><span>yeni uygulama yolda: Aleavo</span></div>
-      </div>
+</section>
+<section style="background:var(--mist)">
+  <div class="wrap feat">
+    <div class="feat-txt">
+      <span class="tag live rv">Kullanımda</span>
+      <h2 class="rv d1">Adisyon ve kasa sistemi</h2>
+      <p class="lead rv d2">Garson siparişi telefondan girer, sipariş ilgili mutfak yazıcısından çıkar, hesap kasada kapanır. İşletme sahibi günün kârını aynı yerden görür.</p>
+      <ul class="ticks rv d2">
+        <li>Fişler ızgara, meze ve salon yazıcılarına kendiliğinden ayrılır</li>
+        <li>Hesap bölme, ikram, iki ekranlı kasa, son adisyonları tekrar basma</li>
+        <li>QR menüden garson çağrısı doğrudan garsonun telefonuna düşer</li>
+        <li>Maliyet, kâr, personel ve stok paneli</li>
+      </ul>
+      <div class="btns rv d3"><a class="btn dark" href="adisyon.html">Ayrıntılar <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
-    <div class="wrap values">
-      <div><h3>Kendi ürünlerimiz</h3><p>Fikirlerimizi kendimiz geliştirip yayınlıyoruz; hazır bir yazılımı alıp yeniden satmıyoruz.</p></div>
-      <div><h3>Kullanana yakın</h3><p>Yazılımı kullanacak kişiyle konuşarak tasarlıyoruz. Bize ulaştığınızda karşınıza yazılımı yazan kişi çıkar.</p></div>
-      <div><h3>Hatay'dan</h3><p>Hatay'daki işletmelere yerinde kurulum ve destek veriyor, ürünlerimizi tüm Türkiye'ye sunuyoruz.</p></div>
-    </div>
-  </section>
-
-  <section id="urunler">
-    <div class="wrap">
-      <h2>Ürünlerimiz</h2>
-      <p class="intro">Farklı alanlarda, aynı özenle geliştirdiğimiz ürünler. Bazıları kullanımda, bazıları geliştirme aşamasında.</p>
-      <div class="grid">
-        <article class="card" style="--c:var(--kunefe)">
-          <div class="top"><span class="ico" style="background:#fde3cf"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="status s-soon">Yakında</span></div>
-          <h3>Aleavo</h3>
-          <p>HMD APPS'in yeni mobil uygulaması. Çok yakında yayında; ayrıntıları çıkışta paylaşacağız.</p>
-          <ul><li>Mobil uygulama</li><li>Çıkış duyurusu bu sayfada</li></ul>
-        </article>
-        <article class="card" id="adisyon" style="--c:var(--ink)">
-          <div class="top"><span class="ico" style="background:#e6e9e4"><svg viewBox="0 0 24 24" fill="none" stroke="#131415" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span><span class="status s-live">Aralık 2026'da kullanımda</span></div>
-          <h3>Adisyon ve kasa programı</h3>
-          <p>Restoran ve kafeler için. Sipariş masada alınır, mutfakta yazıcıdan çıkar, hesap kasada kapanır.</p>
-          <ul><li>Mutfak ve bar yazıcısına otomatik fiş</li><li>Garson telefondan sipariş alır</li><li>Satış, masa ve garson raporları</li></ul>
-        </article>
-        <article class="card" id="rehberlik" style="--c:var(--teal)">
-          <div class="top"><span class="ico" style="background:#e4ecec"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6f73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9v5c0 2 2.5 3 5 3s5-1 5-3V9"/></svg></span><span class="status s-dev">Geliştiriliyor</span></div>
-          <h3>Rehberlik programı</h3>
-          <p>Okullardaki rehberlik işini yarı yarıya azaltmak için. Öğretmen webden, öğrenci telefondan kullanır.</p>
-          <ul><li>Rehber öğretmenler için web paneli</li><li>Android ve iOS öğrenci uygulaması</li><li>Öğretmen üyeliğiyle kullanım</li></ul>
-        </article>
-        <article class="card" id="pakethat" style="--c:var(--clay)">
-          <div class="top"><span class="ico" style="background:#f3e2de"><svg viewBox="0 0 24 24" fill="none" stroke="#8f3a2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><span class="status s-dev">Geliştiriliyor</span></div>
-          <h3>PaketHat</h3>
-          <p>İşletmelerle kuryeleri buluşturan teslimat platformu. Sipariş hazır olduğunda en yakın müsait kurye yola çıkar.</p>
-          <ul><li>En yakın kuryeyi otomatik atama</li><li>Müşteriye canlı takip bağlantısı</li><li>İşletme ve kurye uygulamaları</li></ul>
-        </article>
-        <article class="card" id="oyunlar" style="--c:var(--olive)">
-          <div class="top"><span class="ico" style="background:#e3ead6"><svg viewBox="0 0 24 24" fill="none" stroke="#55663a" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg></span><span class="status s-dev">Geliştiriliyor</span></div>
-          <h3>Oyunlar</h3>
-          <p>Unity ile 2D ve 3D oyunlar. Fizik tabanlı platform oyunu Blue Ball ve strateji tarzı bir 3D proje üzerinde çalışıyoruz.</p>
-          <ul><li>Blue Ball: 2D fizik platform oyunu</li><li>3D strateji projesi</li><li>Web ve mobil için</li></ul>
-        </article>
-        <article class="card" id="donusturucu" style="--c:var(--sand)">
-          <div class="top"><span class="ico" style="background:#f4ecd9"><svg viewBox="0 0 24 24" fill="none" stroke="#8a6a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><span class="status s-dev">Geliştiriliyor</span></div>
-          <h3>Dosya dönüştürücü</h3>
-          <p>Telefonda PDF, Word ve Excel dosyalarını birbirine dönüştüren ücretsiz mobil uygulama.</p>
-          <ul><li>PDF, Word, Excel ve SVG dönüşümleri</li><li>Ücretsiz kullanım</li><li>Yakında Google Play'de</li></ul>
-        </article>
+    <div class="rv d1">
+      <div class="screen kasa-big" role="img" aria-label="Kasa ekranında masalar: dolu, boş, ödeme alınan ve garson çağıran masalar">
+        <div class="bar"><i></i><i></i><i></i><b>Adisyon — Masalar</b></div>
+        <div class="k-grid">
+          <div class="t busy"><b>Masa 1</b><small>2.860,00 <span class="tl">₺</span></small></div><div class="t"><b>Masa 2</b><small>Boş</small></div>
+          <div class="t busy call"><b>Masa 3</b><small>Garson çağırıyor</small></div><div class="t pay"><b>Masa 4</b><small>Ödeme alınıyor</small></div>
+          <div class="t busy"><b>Masa 5</b><small>1.010,00 <span class="tl">₺</span></small></div><div class="t"><b>Masa 6</b><small>Boş</small></div>
+          <div class="t"><b>Masa 7</b><small>Boş</small></div><div class="t busy"><b>Masa 8</b><small>640,00 <span class="tl">₺</span></small></div>
+          <div class="t"><b>Bahçe 1</b><small>Boş</small></div><div class="t busy"><b>Bahçe 2</b><small>1.420,00 <span class="tl">₺</span></small></div>
+          <div class="t"><b>Bahçe 3</b><small>Boş</small></div><div class="t"><b>Paket</b><small>—</small></div>
+        </div>
+        <div class="k-foot"><span>Son adisyonlar</span><span>Gün sonu</span><span>İşletme</span><span>Yönetim</span></div>
       </div>
     </div>
-  </section>
-
-  <section id="nasil-calisiriz">
-    <div class="wrap">
-      <h2>Bir fikir nasıl ürüne dönüşüyor</h2>
-      <p class="intro">Kendi ürünlerimizde de, sizin için yaptığımız yazılımlarda da aynı yolu izliyoruz:</p>
-      <ol class="flow">
-        <li><b>Fikir</b><span>Bir ihtiyacı yerinde görür, kimin için ve neden gerektiğini netleştiririz.</span></li>
-        <li><b>Prototip</b><span>Hızlıca çalışan bir ilk sürüm yapar, gerçek kullanıcıyla deneriz.</span></li>
-        <li><b>Yayın</b><span>Ürünü mağazaya, webe veya işletmenin bilgisayarına kurarız.</span></li>
-        <li><b>Büyütme</b><span>Kullanımdan öğrendiklerimizle geliştirir, destek vermeye devam ederiz.</span></li>
+  </div>
+</section>
+<section>
+  <div class="wrap feat rev">
+    <div class="feat-txt">
+      <span class="tag live rv">Canlı · menu.hmdapps.com</span>
+      <h2 class="rv d1">QR menü platformu</h2>
+      <p class="lead rv d2">Müşteri masadaki kodu okutur, menüyü telefonunda açar. Garson çağırır, hesap ister; bildirim o masanın garsonuna gider. Kasada değişen fiyat tek tuşla menüye geçer.</p>
+      <ul class="ticks rv d2">
+        <li>Her restoranın kendi paneli: ürün, fiyat, fotoğraf, kategori</li>
+        <li>Masaya özel QR kodları</li>
+        <li>Kasa programıyla ürün ve fiyat eşitleme</li>
+      </ul>
+      <div class="btns rv d3"><a class="btn dark" href="qr-menu.html">Ayrıntılar <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="https://menu.hmdapps.com" rel="noopener" target="_blank">menu.hmdapps.com ↗</a></div>
+    </div>
+    <div class="qr-stack rv d1">
+      <div class="phone"><div class="in">
+        <div class="qm-head"><b>Menü</b><span>Masa 3</span></div>
+        <div class="qm-cat"><span>Mezeler</span><span class="on">Ana yemekler</span><span>Rakılar</span></div>
+        <div class="qm-item"><div><b>Tepsi Kebap</b><small>Antakya usulü</small></div></div>
+        <div class="qm-item"><div><b>Tereyağlı Humus</b><small>Sıcak servis</small></div></div>
+        <div class="btn2"><span>Hesap iste</span><span class="o">Garson çağır</span></div>
+        <div class="call"><b>Garson geliyor</b>İsteğiniz iletildi.</div>
+      </div></div>
+      <div class="pop" aria-hidden="true">
+        <div class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div>
+        <b>Masa 3 garson çağırıyor</b><small class="mute">Bu masa sizin.</small>
+        <div class="acts"><span>İlgileneceğim</span><span>İlgilendim</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2 class="rv" style="max-width:20ch">Bir restoranın bütün gün güvendiği sistem.</h2>
+    <p class="lead rv d1">Kurduğumuz restoranda Aralık 2026'dan beri sipariş, mutfak, kasa ve QR menü tek sistemde çalışıyor.</p>
+    <div class="nums">
+      <div class="rv"><b data-count="164">164</b><span>ürünlük menü; kasada, garson telefonlarında ve QR menüde aynı</span></div>
+      <div class="rv d1"><b data-count="4">4</b><span>yazıcı: kasa, ızgara, meze ve salon; her sipariş doğru yere kendiliğinden gider</span></div>
+      <div class="rv d2"><b data-count="10">10</b><span>güncelleme Kasım–Aralık 2026'da yayınlandı; hiçbirinde veri kaybolmadı</span></div>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-label="Kullandığımız teknolojiler"><div class="track"><span><b>/</b>Python</span><span><b>/</b>FastAPI</span><span><b>/</b>PostgreSQL</span><span><b>/</b>SQLite</span><span><b>/</b>Docker</span><span><b>/</b>Node.js</span><span><b>/</b>Swift · iOS</span><span><b>/</b>Android</span><span><b>/</b>C# · .NET</span><span><b>/</b>ESC/POS yazıcılar</span><span><b>/</b>Yazarkasa POS</span><span><b>/</b>Unity</span><span><b>/</b>Python</span><span><b>/</b>FastAPI</span><span><b>/</b>PostgreSQL</span><span><b>/</b>SQLite</span><span><b>/</b>Docker</span><span><b>/</b>Node.js</span><span><b>/</b>Swift · iOS</span><span><b>/</b>Android</span><span><b>/</b>C# · .NET</span><span><b>/</b>ESC/POS yazıcılar</span><span><b>/</b>Yazarkasa POS</span><span><b>/</b>Unity</span></div></div>
+<section>
+  <div class="wrap how">
+    <div>
+      <h2 class="rv">Nasıl çalışıyoruz</h2>
+      <p class="lead rv d1">Küçük ve hızlı bir ekibiz. Bize ulaştığınızda karşınıza yazılımı yazan kişi çıkar.</p>
+      <ol class="steps">
+        <li class="rv"><div><b>Dinliyoruz</b><span>İşletmenizi yerinde görüyor, işi yapan kişiyle konuşuyoruz.</span></div></li>
+        <li class="rv"><div><b>Hızlı ilk sürüm</b><span>Günler içinde kullanılabilir bir sürüm kurup birlikte deniyoruz.</span></div></li>
+        <li class="rv"><div><b>Yerinde kurulum</b><span>Cihazları, yazıcıları ve ağı biz bağlıyor, personele kısa eğitim veriyoruz.</span></div></li>
+        <li class="rv"><div><b>Sürekli güncelleme</b><span>Gelen istekleri sürüm sürüm ekliyoruz; her güncellemede veriler yedeklenir.</span></div></li>
       </ol>
     </div>
-  </section>
-
-  <section id="hizmetler">
-    <div class="wrap">
-      <h2>Sizin için ne yapabiliriz</h2>
-      <p class="intro">Kendi ürünlerimizin yanında işletmelere ve girişimlere yazılım geliştiriyoruz.</p>
-      <div class="services">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><h3>Mobil uygulama</h3><p>Android ve iOS uygulamaları: fikirden mağazada yayına kadar.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg><h3>Web ve panel</h3><p>Web siteleri, yönetim panelleri ve raporlama ekranları.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="M8 10h8M8 14h5"/></svg><h3>İşletme yazılımı</h3><p>Adisyon, stok, randevu gibi işletmeye özel masaüstü ve web çözümleri.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/></svg><h3>Oyun geliştirme</h3><p>Unity ile 2D ve 3D oyunlar, oyun içi arayüz ve araçlar.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg><h3>Yapay zekâ</h3><p>Tahmin modelleri ve veriyle çalışan akıllı özellikler.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3-3 3 3M17 4v9a4 4 0 01-4 4H4"/><path d="M7 14l-3 3 3 3"/></svg><h3>Entegrasyon ve destek</h3><p>Yazarkasa, yazıcı ve mevcut sistemlerle entegrasyon; kurulum ve eğitim.</p></div>
-      </div>
-      <div class="stack" aria-label="Kullandığımız teknolojiler">
-        <span>Python</span><span>FastAPI</span><span>Flutter</span><span>Android</span><span>iOS / Swift</span><span>Node.js</span><span>PostgreSQL</span><span>Unity</span><span>C# / .NET</span>
-      </div>
+    <div class="screen rv d1">
+      <div class="bar"><i></i><i></i><i></i><b>Güncelleme günlüğü</b></div>
+      <div class="term" data-term='[["cmd", "adisyon guncelle --surum 1.9.1"], ["ok", "✓ veritabanı yedeklendi: data/yedek/acilis_20261216.db"], ["ok", "✓ ürünler, fiyatlar ve adisyonlar aynı kaldı"], ["inf", "  yeni: mutfak fişlerinde büyük yazı"], ["ok", "✓ yazıcılar: KASA ✓  IZGARA ✓  MEZE ✓  SALON ✓"], ["ok", "✓ QR menü bağlantısı: menu.hmdapps.com"], ["end", "Hazır. Restoran çalışmaya devam ediyor."]]'></div>
     </div>
-  </section>
-
-  <section id="iletisim">
-    <div class="wrap contact">
-      <div>
-        <h2>Projenizi konuşalım</h2>
-        <p class="intro" style="margin-bottom:28px">Bir ürün fikriniz, işletmeniz için bir ihtiyacınız ya da ürünlerimizden biri hakkında sorunuz varsa yazın veya arayın.</p>
-        <p class="big"><a href="tel:+905372078841">0537 207 88 41</a></p>
-        <p class="big"><a href="mailto:hasandogruel1@gmail.com">hasandogruel1@gmail.com</a></p>
-        <p>Harbiye Mah. Atatürk Blv. No: 369 E<br>Defne / Hatay</p>
-      </div>
-      <div class="company" aria-label="Şirket bilgileri">
-        <div><b>Ticaret ünvanı</b><span>HMD APPS Yazılım ve Bilişim Limited Şirketi</span></div>
-        <div><b>Vergi dairesi</b><span>Şükrükanatlı Vergi Dairesi</span></div>
-        <div><b>Vergi no</b><span>4631580104</span></div>
-        <div><b>Kuruluş</b><span>2026, Hatay</span></div>
-      </div>
+  </div>
+</section>
+<style>
+.proj .proj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.proj .ico { margin-bottom: 18px; }
+.stack { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.stack li { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--mist); color: var(--ink2); }
+.proj .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; }
+.proj .more { text-decoration: none; }
+.proj .ext { color: var(--cobalt); }
+</style>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px">
+      <h2 class="rv" style="margin:0">Son işlerimiz</h2>
+      <a class="btn line rv" href="projeler.html">Tüm projeler <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-  </section>
+    <div class="grid g3"><article class="card proj rv " id="adisyon-kurulum">
+  <div class="proj-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span><span class="tag live">Aralık 2026'dan beri kullanımda</span></div>
+  <h3>Restoran adisyon ve kasa sistemi</h3><p>Hatay'da bir restoranın siparişten hesaba bütün akışı: garsonlar siparişi telefondan girer, siparişler ızgara, meze ve salon istasyonlarına kendiliğinden ayrılır, hesap kasada kapanır.</p>
+  <ul class="stack"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>ESC/POS</li><li>C# köprü</li></ul>
+  <div class="links"><a class="more" href="adisyon.html">Ürünü inceleyin <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</article><article class="card proj rv d1" id="qr-menu">
+  <div class="proj-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4v-3"/></svg></span><span class="tag live">Canlı</span></div>
+  <h3>QR menü platformu — menu.hmdapps.com</h3><p>Restoranların kendi panelinden yönettiği QR menü. Masadan garson çağırma ve hesap isteme, kasa programıyla ürün ve fiyat eşitleme.</p>
+  <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li></ul>
+  <div class="links"><a class="more" href="qr-menu.html">Ürünü inceleyin <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="more ext" href="https://menu.hmdapps.com" rel="noopener" target="_blank">menu.hmdapps.com ↗</a></div>
+</article><article class="card proj rv d2" id="rehberlik">
+  <div class="proj-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg></span><span class="tag dev">Geliştiriliyor</span></div>
+  <h3>Rehberlik programı</h3><p>Okullardaki rehberlik işini yarı yarıya azaltmak için. Rehber öğretmenler web panelinden, öğrenciler Android ve iOS uygulamasından kullanır. Web tarafı hazır, mobil uygulamalar geliştiriliyor.</p>
+  <ul class="stack"><li>Node.js</li><li>Android</li><li>Swift · iOS</li></ul>
+  
+</article></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2 class="rv" style="max-width:20ch">Bir fikriniz ya da işletmeniz için bir ihtiyacınız mı var?</h2>
+    <p class="lead rv d1">Yazın ya da arayın. Karşınıza yazılımı yazan kişi çıkar; ihtiyacı birlikte netleştirip size süre ve fiyat veririz.</p>
+    <div class="btns rv d2"><a class="btn light" href="iletisim.html">Projenizi anlatın <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost-l" href="https://wa.me/905372078841" rel="noopener">WhatsApp'tan yazın</a></div>
+  </div>
+</section>
 </main>
-
 <footer>
-  <div class="wrap"><span>© 2026 HMD APPS Yazılım ve Bilişim Ltd. Şti., Defne / Hatay</span><span>Aleavo, Adisyon, Rehberlik, PaketHat, Oyunlar, Dosya dönüştürücü</span></div>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html"><img src="assets/logo-acik.png" alt="HMD APPS" width="214" height="136"></a>
+        <p>Hatay'dan, sahada çalışan yazılımlar: restoran adisyon sistemi, QR menü platformu, web siteleri ve mobil uygulamalar.</p>
+      </div>
+      <div><h4>Ürünler</h4><a href="adisyon.html">Adisyon ve kasa</a><a href="qr-menu.html">QR menü platformu</a><a href="projeler.html#aleavo">Aleavo</a><a href="projeler.html#rehberlik">Rehberlik programı</a></div>
+      <div><h4>Şirket</h4><a href="hizmetler.html">Hizmetler</a><a href="projeler.html">Projeler</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></div>
+      <div><h4>İletişim</h4><a href="tel:+905372078841">0537 207 88 41</a><a href="https://wa.me/905372078841" rel="noopener">WhatsApp</a><span class="mute" style="display:block;padding-top:6px">Harbiye Mah. Atatürk Blv. No:369 E, Defne / Hatay</span></div>
+    </div>
+    <div class="legal"><span>© <span data-year>2026</span> HMD APPS Yazılım ve Bilişim Ltd. Şti.</span><span>Defne, Hatay</span></div>
+  </div>
 </footer>
+<script src="assets/site.js?v=20261216" defer></script>
 </body>
 </html>
