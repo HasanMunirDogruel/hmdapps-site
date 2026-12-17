@@ -44,7 +44,7 @@
 .trust-n p b { color: var(--ink); }
 .trust-n .trust-sub { grid-column: 1 / -1; margin-top: 18px; font-size: 14px; color: var(--mute); font-family: var(--mono); letter-spacing: .01em; }
 .trust-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.trust-list li { display: grid; grid-template-columns: 130px 1fr auto; gap: 18px; align-items: center; padding: 15px 2px; border-bottom: 1px solid var(--line); transition: padding .35s, background .35s; }
+.trust-list li { display: grid; grid-template-columns: 140px 1fr auto; gap: 18px; align-items: center; padding: 15px 2px; border-bottom: 1px solid var(--line); transition: padding .35s, background .35s; }
 .trust-list li::after { content: "Aktif"; font-size: 12px; font-weight: 600; color: var(--live); padding-left: 14px; background: radial-gradient(circle at 4px 50%, var(--live) 3px, transparent 3.5px); }
 .trust-list li:hover { padding-left: 12px; background: var(--mist); }
 .trust-list .sec { font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
@@ -54,6 +54,8 @@
 .logo-marq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .logo-marq .track { display: flex; align-items: center; gap: clamp(64px, 10vw, 150px); width: max-content; padding-right: clamp(64px, 10vw, 150px); animation: marq 55s linear infinite; }
 .logo-marq img { height: 84px; width: auto; opacity: .42; transition: opacity .35s; }
+.logo-marq img.wide { height: 56px; }
+@media (max-width: 640px) { .logo-marq img.wide { height: 40px; } }
 .logo-marq img:hover { opacity: .8; }
 .logo-marq:hover .track { animation-play-state: paused; }
 @media (max-width: 640px) { .logo-marq img { height: 58px; } }
@@ -214,15 +216,16 @@
   </div>
 </section>
 <section class="refs" aria-label="Birlikte çalıştığımız işletmeler"><div class="wrap"><div class="trust">
-<div class="trust-n rv"><span class="trust-big"><span data-count="5">5</span></span><p><b>işletme</b>, günlük operasyonunu geliştirdiğimiz yazılımlarla yürütüyor.</p><p class="trust-sub">Sağlık, hukuk, perakende ve yeme-içme olmak üzere <b>4 sektör</b></p></div>
+<div class="trust-n rv"><span class="trust-big"><span data-count="6">6</span></span><p><b>işletme</b>, günlük operasyonunu geliştirdiğimiz yazılımlarla yürütüyor.</p><p class="trust-sub">Türkiye ve ABD’de; sağlık, hukuk, perakende, ulaşım ve yeme-içme olmak üzere <b>5 sektör</b></p></div>
 <ul class="trust-list rv d1">
 <li><span class="sec">Sağlık</span><span class="nm">Özel diş hastanesi</span></li>
 <li><span class="sec">Hukuk</span><span class="nm">Avukatlık bürosu</span></li>
+<li><span class="sec">Ulaşım · ABD</span><span class="nm">Araç kiralama şirketi</span></li>
 <li><span class="sec">Perakende</span><span class="nm">Çocuk giyim mağazası</span></li>
 <li><span class="sec">Yeme-içme</span><span class="nm">Restoran</span></li>
 <li><span class="sec">Yeme-içme</span><span class="nm">Kebap salonu</span></li>
 </ul></div>
-<p class="refs-t rv">Birlikte çalıştığımız işletmeler</p></div><div class="logo-marq"><div class="track"><img src="ref-1.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261216c" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261216c" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261216c" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-1.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261216c" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261216c" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261216c" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-1.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261216c" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261216c" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261216c" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-1.png?v=20261216c" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261216c" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261216c" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261216c" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261216c" alt="" width="199" height="200" loading="lazy"></div></div></section>
+<p class="refs-t rv">Birlikte çalıştığımız işletmeler</p></div><div class="logo-marq"><div class="track"><img src="ref-1.png?v=20261217" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261217" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261217" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261217" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261217" alt="" width="199" height="200" loading="lazy"><img class="wide" src="ref-6.png?v=20261217" alt="" width="804" height="200" loading="lazy"><img src="ref-1.png?v=20261217" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261217" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261217" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261217" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261217" alt="" width="199" height="200" loading="lazy"><img class="wide" src="ref-6.png?v=20261217" alt="" width="804" height="200" loading="lazy"><img src="ref-1.png?v=20261217" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261217" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261217" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261217" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261217" alt="" width="199" height="200" loading="lazy"><img class="wide" src="ref-6.png?v=20261217" alt="" width="804" height="200" loading="lazy"><img src="ref-1.png?v=20261217" alt="" width="199" height="200" loading="lazy"><img src="ref-2.png?v=20261217" alt="" width="205" height="200" loading="lazy"><img src="ref-3.png?v=20261217" alt="" width="161" height="200" loading="lazy"><img src="ref-4.png?v=20261217" alt="" width="168" height="200" loading="lazy"><img src="ref-5.png?v=20261217" alt="" width="199" height="200" loading="lazy"><img class="wide" src="ref-6.png?v=20261217" alt="" width="804" height="200" loading="lazy"></div></div></section>
 <section class="svc">
   <div class="wrap">
     <h2 class="rv" style="max-width:18ch">Bir işletmenin ihtiyaç duyduğu yazılımın tamamı.</h2>
